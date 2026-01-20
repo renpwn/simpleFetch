@@ -1,0 +1,1 @@
+export { simpleFetch } from "./simpleFetch.js"
