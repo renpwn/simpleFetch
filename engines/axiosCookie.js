@@ -1,28 +1,33 @@
-import { EngineNotAvailableError } from "../errors/EngineNotAvailableError.js"
+import axios from "axios"
+import { wrapper } from "axios-cookiejar-support"
+import { CookieJar } from "tough-cookie"
 
-let available = null
+const jar = new CookieJar()
+const client = wrapper(axios.create({ jar, withCredentials: true }))
 
 export async function isAxiosCookieAvailable() {
-  if (available !== null) return available
   try {
     await import("axios-cookiejar-support")
     await import("tough-cookie")
-    available = true
+    return true
   } catch {
-    available = false
+    return false
   }
-  return available
 }
 
-export function axiosCookieInstallError() {
-  return new EngineNotAvailableError(
-    "axios-cookie",
-    "axios-cookiejar-support tough-cookie"
-  )
-}
+export async function axiosCookieFetch(url, options = {}) {
+  const res = await client.get(url, {
+    headers: options.headers,
+    timeout: options.timeout,
+    responseType:
+      options.output === "stream"
+        ? "stream"
+        : options.output === "buffer"
+        ? "arraybuffer"
+        : "text"
+  })
 
-export async function axiosCookieFetch() {
-  throw axiosCookieInstallError()
+  return res.data
 }
 
 axiosCookieFetch.engineName = "axios-cookie"

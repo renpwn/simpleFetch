@@ -13,6 +13,6 @@ export class EngineNotAvailableError extends SimpleFetchError {
 
     this.name = "EngineNotAvailableError"
     this.engine = engine
-    this.installHint = installHint
+    this.installHint =` npm i ${installHint}`
   }
 }
