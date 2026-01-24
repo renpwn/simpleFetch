@@ -1,18 +1,24 @@
 import axios from "axios"
 
 const client = axios.create({
-  timeout: 20000,
   maxRedirects: 10
 })
 
-export async function axiosFetch(url, options = {}) {
+export async function axiosFetch(url, options = {}, signal) {
   const res = await client.get(url, {
     headers: options.headers,
+    timeout: options.timeout,
     responseType:
-      options.output === "stream" ? "stream" :
-      options.output === "buffer" ? "arraybuffer" :
-      "text"
+      options.output === "stream"
+        ? "stream"
+        : options.output === "buffer"
+        ? "arraybuffer"
+        : "text",
+    signal
   })
 
   return res.data
 }
+
+axiosFetch.engineName = "axios"
+axiosFetch.supports = ["text", "json", "buffer", "stream"]

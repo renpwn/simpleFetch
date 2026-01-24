@@ -1,12 +1,19 @@
-export async function nativeFetch(url, options = {}) {
+export async function nativeFetch(url, options = {}, signal) {
   const res = await fetch(url, {
     headers: options.headers,
-    signal: AbortSignal.timeout(options.timeout || 20000)
+    signal: signal ?? (
+      options.timeout
+        ? AbortSignal.timeout(options.timeout)
+        : undefined
+    )
   })
 
   if (!res.ok) {
-    throw new Error(`Native fetch failed ${res.status}`)
+    throw new Error(`native fetch failed: ${res.status}`)
   }
 
   return res
 }
+
+nativeFetch.engineName = "native"
+nativeFetch.supports = ["text", "json", "stream"]

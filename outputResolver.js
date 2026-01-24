@@ -1,10 +1,8 @@
 export async function resolveOutput(response, options = {}) {
   const { output = "text" } = options
 
-  if (!response) return null
-
   if (output === "stream") {
-    return response.body || response
+    return response.body ?? response
   }
 
   if (output === "buffer") {
@@ -23,7 +21,6 @@ export async function resolveOutput(response, options = {}) {
       : response
   }
 
-  // default: text
   if (typeof response.text === "function") {
     return response.text()
   }

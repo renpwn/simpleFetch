@@ -1,1 +1,5 @@
 export { simpleFetch } from "./simpleFetch.js"
+export * from "./errors/SimpleFetchError.js"
+export * from "./errors/EngineNotAvailableError.js"
+export * from "./errors/InvalidEngineError.js"
+export * from "./errors/AllEnginesFailedError.js"
