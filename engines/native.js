@@ -1,6 +1,7 @@
 export async function nativeFetch(url, options = {}, signal) {
   const res = await fetch(url, {
     headers: options.headers,
+    timeout: options.timeout,
     signal: signal ?? (
       options.timeout
         ? AbortSignal.timeout(options.timeout)

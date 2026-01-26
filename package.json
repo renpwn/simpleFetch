@@ -18,6 +18,7 @@
     "engineSelector.js",
     "retryController.js",
     "outputResolver.js",
+    "isNativeAvailable.js",
     "errors/",
     "engines/"
   ],

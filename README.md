@@ -38,7 +38,10 @@ npm i @renpwn/simplefetch
 ### Optional engines
 
 ```bash
-# Cookie / session support
+# Cookie / session support (native fetch)
+npm i tough-cookie
+
+# Cookie / session support (axios)
 npm i axios-cookiejar-support tough-cookie
 
 # JavaScript-rendered pages
@@ -58,14 +61,15 @@ console.log(html)
 
 ---
 
-## ⚙️ Engines
+## ⚙️ Engines & Node.js Compatibility
 
-| Engine | Description | Dependency |
-|------|------------|------------|
-| `native` | Node.js native fetch | none |
-| `axios` | Stable HTTP client | axios |
-| `axios-cookie` | Cookie / session support | axios-cookiejar-support, tough-cookie |
-| `puppeteer` | JS-rendered pages | puppeteer |
+| Engine | Description | Dependency | Minimum Node.js |
+|------|------------|------------|-----------------|
+| `native` | Node.js built-in fetch (Undici) | none | ≥ 18 |
+| `nativeCookie` | Native fetch with cookie / session support | tough-cookie | ≥ 18 |
+| `axios` | Axios HTTP client | axios | ≥ 14 |
+| `axiosCookie` | Axios with cookie / session support | axios-cookiejar-support, tough-cookie | ≥ 14 |
+| `puppeteer` | JavaScript-rendered pages | puppeteer | ≥ 16 |
 
 ---
 
@@ -91,7 +95,7 @@ await simpleFetch(url)
 Fallback order:
 
 ```
-native → axios → axios-cookie → puppeteer
+native → nativeCookie → axios → axiosCookie → puppeteer
 ```
 
 Behavior:
@@ -243,3 +247,4 @@ Safe for:
 ## 📄 License
 
 MIT © renpwn
+**Ardy Rendra R**

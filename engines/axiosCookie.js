@@ -1,9 +1,10 @@
 import axios from "axios"
 import { wrapper } from "axios-cookiejar-support"
 import { CookieJar } from "tough-cookie"
+import { EngineNotAvailableError } from "../errors/EngineNotAvailableError.js"
 
 const jar = new CookieJar()
-const client = wrapper(axios.create({ jar, withCredentials: true }))
+const client = wrapper(axios.default.create({ jar }));
 
 export async function isAxiosCookieAvailable() {
   try {
@@ -13,6 +14,13 @@ export async function isAxiosCookieAvailable() {
   } catch {
     return false
   }
+}
+
+export function axiosCookieInstallError() {
+  return new EngineNotAvailableError(
+    "axios-cookie",
+    "axios-cookiejar-support tough-cookie"
+  )
 }
 
 export async function axiosCookieFetch(url, options = {}) {
@@ -26,9 +34,8 @@ export async function axiosCookieFetch(url, options = {}) {
         ? "arraybuffer"
         : "text"
   })
-
   return res.data
 }
 
-axiosCookieFetch.engineName = "axios-cookie"
+axiosCookieFetch.engineName = "axiosCookie"
 axiosCookieFetch.supports = ["text", "json", "buffer", "stream"]

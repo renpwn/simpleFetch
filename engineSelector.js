@@ -1,4 +1,9 @@
 import { nativeFetch } from "./engines/native.js"
+import { 
+  nativeCookieFetch,
+  isNativeCookieAvailable,
+  nativeCookieInstallError
+} from "./engines/nativeCookie.js"
 import { axiosFetch } from "./engines/axios.js"
 import {
   axiosCookieFetch,
@@ -11,13 +16,24 @@ import {
   puppeteerInstallError
 } from "./engines/puppeteer.js"
 import { InvalidEngineError } from "./errors/InvalidEngineError.js"
+import { isNativeFetchAvailable } from "./isNativeAvailable.js"
 
 export async function selectEngines(engine, options) {
   if (engine !== "auto") {
-    return [resolveExplicitEngine(engine)]
+    return [await resolveExplicitEngine(engine)]
   }
 
-  const chain = [nativeFetch, axiosFetch]
+  const chain = []
+  
+  if(isNativeFetchAvailable){
+    chain.push(nativeFetch)
+  }
+  
+  if (await isNativeCookieAvailable()) {
+    chain.push(nativeCookieFetch)
+  }
+  
+  chain.push(axiosFetch)
 
   if (await isAxiosCookieAvailable()) {
     chain.push(axiosCookieFetch)
@@ -30,16 +46,31 @@ export async function selectEngines(engine, options) {
   return chain
 }
 
-function resolveExplicitEngine(engine) {
+async function resolveExplicitEngine(engine) {
   switch (engine) {
     case "native":
-      return nativeFetch
+      return await nativeFetch
+      
+    case "nativeCookie":
+      if(await isNativeCookieAvailable()){
+        return await nativeCookieFetch
+      }
+
     case "axios":
-      return axiosFetch
-    case "axios-cookie":
+      return await axiosFetch
+
+    case "axiosCookie":
+      if (await isAxiosCookieAvailable()) {
+        return await axiosCookieFetch
+      }
       throw axiosCookieInstallError()
+
     case "puppeteer":
+      if (await isPuppeteerAvailable()) {
+        return await puppeteerFetch
+      }
       throw puppeteerInstallError()
+
     default:
       throw new InvalidEngineError(engine)
   }
