@@ -83,6 +83,7 @@ await simpleFetch(url, { engine: "axios" })
 
 - No fallback
 - Missing dependency → **throws error**
+- Unsupported runtime → **throws error**
 
 ---
 
