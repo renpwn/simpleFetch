@@ -1,6 +1,6 @@
 {
   "name": "@renpwn/simplefetch",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Minimal, audit-friendly fetch utility with auto engine fallback (native, axios, cookie, puppeteer)",
   "type": "module",
   "main": "./index.js",
