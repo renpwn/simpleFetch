@@ -253,11 +253,20 @@ MIT © renpwn - **Ardy Rendra R**
 
 ## 🙌 Support the Author
 
-If you find this library useful:
-- ⭐ Star the repository
-- 📺 Subscribe on YouTube: https://youtube.com/@renpwn
-- 🛒 Support via Marketplace:
-  - Shopee: https://shopee.co.id/renpwn
-  - Tokopedia: https://www.tokopedia.com/renpwn
-- 🎵 Follow on TikTok (Account & TikTok Shop): https://www.tiktok.com/@renpwn
-- ☕ Donate via PayPal: https://paypal.me/ArdyRendra
+If this project helps you or saves you time, your support is greatly appreciated 🙏
+
+### ⭐ Star the repo
+[![GitHub Stars](https://img.shields.io/github/stars/renpwn/simpleFetch?style=flat&logo=github&color=gray)](https://github.com/renpwn/simpleFetch)
+
+### 📺 Content & Community
+[![YouTube](https://img.shields.io/badge/YouTube-Subscribe-FF0000?style=flat&logo=youtube&logoColor=white)](https://youtube.com/@renpwn)
+
+### 🎵 Social Commerce
+[![TikTok](https://img.shields.io/badge/TikTok-Account%20%26%20Shop-25F4EE?style=flat&logo=tiktok&logoColor=black)](https://www.tiktok.com/@renpwn)
+
+### 🛒 Marketplace Support
+[![Shopee](https://img.shields.io/badge/Shopee-Store-EE4D2D?style=flat&logo=shopee&logoColor=white)](https://shopee.co.id/renpwn)
+[![Tokopedia](https://img.shields.io/badge/Tokopedia-Store-03AC0E?style=flat&logo=tokopedia&logoColor=white)](https://www.tokopedia.com/renpwn)
+
+### ☕ Donation
+[![PayPal](https://img.shields.io/badge/PayPal-Donate-0070BA?style=flat&logo=paypal&logoColor=white)](https://paypal.me/ArdyRendra)
