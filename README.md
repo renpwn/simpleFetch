@@ -243,9 +243,21 @@ Safe for:
 - CLI tools
 - Libraries
 
----
+----
 
 ## 📄 License
 
-MIT © renpwn
-**Ardy Rendra R**
+MIT © renpwn - **Ardy Rendra R**
+
+---
+
+## 🙌 Support the Author
+
+If you find this library useful:
+- ⭐ Star the repository
+- 📺 Subscribe on YouTube: https://youtube.com/@renpwn
+- 🛒 Support via Marketplace:
+  - Shopee: https://shopee.co.id/renpwn
+  - Tokopedia: https://www.tokopedia.com/renpwn
+- 🎵 Follow on TikTok (Account & TikTok Shop): https://www.tiktok.com/@renpwn
+- ☕ Donate via PayPal: https://paypal.me/ArdyRendra
